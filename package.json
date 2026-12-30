@@ -1,0 +1,17 @@
+{
+  "name": "ollama-chat-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs --open",
+    "build": "esbuild vendor.js --bundle --minify --legal-comments=external --format=esm --outfile=public/vendor/ui.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "dompurify": "^3.5.2",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.13.0",
+    "lucide": "^1.96.0",
+    "marked": "^18.4.5"
+  }
+}

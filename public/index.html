@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Ollama Chat</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="shell" id="shell">
+  <div class="shade" id="shade"></div>
+  <aside id="left">
+    <header class="brand"><img src="/logo.svg" width="30" alt="">Ollama Chat<button id="foldLeft" class="icon" title="收起侧栏" data-i="PanelLeft"></button></header>
+    <button id="new"><span data-i="Plus"></span>新建对话<kbd>Alt N</kbd></button>
+    <section class="history">
+      <div class="sectionhead">历史对话<button class="icon" id="search" title="搜索对话" data-i="Search"></button></div>
+      <input type="search" placeholder="搜索标题或内容" id="query" aria-label="搜索历史对话" hidden>
+      <div id="history"></div>
+    </section>
+    <section class="monitor" id="monitor">
+      <div class="sectionhead"><span data-i="Activity"></span>硬件监控<span class="live" id="live">采集中</span></div>
+      <div id="metrics"></div>
+      <div id="device"></div>
+    </section>
+  </aside>
+  <main>
+    <header class="bar">
+      <button id="openLeft" class="icon" title="展开侧栏" data-i="PanelLeft"></button>
+      <div class="picker">
+        <button id="model" aria-haspopup="true" aria-expanded="false"><span class="cube" data-i="Box"></span><b id="modelName">选择模型</b><span data-i="ChevronDown"></span></button>
+        <div class="menu" id="models" hidden></div>
+      </div>
+      <span id="loaded" class="status">未加载</span>
+      <button class="load" id="load" disabled>加载</button>
+      <div class="space"></div>
+      <span class="status" id="online">检测中</span>
+      <button class="power" id="power" title="启动 Ollama" disabled><span data-i="Power"></span></button>
+      <div class="sep"></div>
+      <button id="toggleRight" class="icon" title="收起参数设置" data-i="PanelRight"></button>
+    </header>
+    <div id="acc" role="status" class="sr-only"></div>
+    <div id="scroll">
+      <section id="welcome">
+        <div class="hero">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <h1>今天想聊点什么？</h1>
+          <div class="ideas">
+            <button data-i2="PenLine" data-prompt="请帮我润色下面的文字，保留原意，让表达更自然：&#10;&#10;">写作润色</button>
+            <button data-i2="CodeXml" data-prompt="请帮我编写代码，说明实现思路并给出运行示例。我的需求是：&#10;&#10;">编写代码</button>
+            <button data-i2="Languages" data-prompt="请将以下内容翻译成中文，保留原文的语气和格式：&#10;&#10;">翻译文本</button>
+            <button data-i2="Lightbulb" data-prompt="请围绕下面的主题，提出五个不同方向的创意：&#10;&#10;">头脑风暴</button>
+          </div>
+        </div>
+      </section>
+      <section id="messages" hidden></section>
+    </div>
+    <footer>
+      <button id="bottom" class="icon" title="回到底部" data-i="ArrowDown" hidden></button>
+      <div id="composer">
+        <textarea id="text" rows="2" aria-label="消息" placeholder="输入消息…" spellcheck="false"></textarea>
+        <div class="toolbar">
+          <button id="context" title="本轮已用 / 上下文长度，点击调整"><span class="meter"></span><span id="usage">0 / 8K</span></button>
+          <button id="reason" aria-pressed="false" title="切换深度思考" hidden><span data-i="Brain"></span>深度思考</button>
+          <div class="space"></div>
+          <button id="send" title="发送消息" data-i="ArrowUp" disabled></button>
+        </div>
+      </div>
+      <div class="footnote"><span><span data-i="LockKeyhole"></span>仅在本机运行</span><span>Enter 发送 <i></i> Shift + Enter 换行</span></div>
+    </footer>
+  </main>
+  <aside id="right">
+    <header><span data-i="SlidersHorizontal"></span>参数设置<div class="space"></div><button id="reset" class="icon" title="恢复默认参数" data-i="RotateCcw"></button><button id="closeRight" class="icon" data-i="X" title="关闭参数设置"></button></header>
+    <div class="settings">
+      <section>
+        <label for="num_ctx">上下文长度<span data-tip="对话历史和本轮回复可用的 Token 总数。较大的值会占用更多显存。"></span><input id="num_ctx" type="number" min="512" max="524288" step="1" value="8192"></label>
+        <div id="presets"><button>4K</button><button>8K</button><button>16K</button><button>32K</button></div>
+        <div id="ctxHint"></div>
+        <label for="num_predict" class="selectrow">最大输出<span data-tip="单次回答最多生成的 Token 数，实际可用空间受上下文长度限制。"></span>
+          <select id="num_predict"><option value="-1">不限制</option><option>512</option><option>1024</option><option>2048</option><option>4096</option><option>8192</option><option>16384</option><option>32768</option></select>
+        </label>
+      </section>
+      <section id="sampling"></section>
+      <section>
+        <label for="keep_alive" class="selectrow">模型驻留时间<span data-tip="最后一次请求结束后，模型在内存中保留的时间。"></span>
+          <select id="keep_alive"><option value="1m">1 分钟</option><option value="5m">5 分钟</option><option value="15m">15 分钟</option><option value="30m">30 分钟</option><option value="1h">1 小时</option><option value="-1">常驻</option></select>
+        </label>
+        <p class="hint">参数修改后将在下次请求时生效。</p>
+      </section>
+    </div>
+  </aside>
+</div>
+<dialog id="dialog">
+  <h2></h2><p></p><input type="text" id="title" maxlength="100" aria-label="对话标题" hidden>
+  <div><button id="cancel">取消</button><button id="confirm">确定</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

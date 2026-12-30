@@ -1,0 +1,60 @@
+Bundled license information:
+
+dompurify/dist/purify.es.mjs:
+  /*! @license DOMPurify 3.5.2 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.2/LICENSE */
+  /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
+
+lucide/dist/esm/icons/activity.mjs:
+lucide/dist/esm/icons/arrow-down.mjs:
+lucide/dist/esm/icons/arrow-up.mjs:
+lucide/dist/esm/icons/box.mjs:
+lucide/dist/esm/icons/brain.mjs:
+lucide/dist/esm/icons/check.mjs:
+lucide/dist/esm/icons/chevron-down.mjs:
+lucide/dist/esm/icons/circle-exclamation-point.mjs:
+lucide/dist/esm/icons/circle-question-mark.mjs:
+lucide/dist/esm/icons/circle-stop.mjs:
+lucide/dist/esm/icons/code-xml.mjs:
+lucide/dist/esm/icons/copy.mjs:
+lucide/dist/esm/icons/corner-down-left.mjs:
+lucide/dist/esm/icons/cpu.mjs:
+lucide/dist/esm/icons/download.mjs:
+lucide/dist/esm/icons/eject.mjs:
+lucide/dist/esm/icons/ellipsis.mjs:
+lucide/dist/esm/icons/gauge.mjs:
+lucide/dist/esm/icons/gpu.mjs:
+lucide/dist/esm/icons/hard-drive.mjs:
+lucide/dist/esm/icons/languages.mjs:
+lucide/dist/esm/icons/lightbulb.mjs:
+lucide/dist/esm/icons/loader-circle.mjs:
+lucide/dist/esm/icons/lock-keyhole.mjs:
+lucide/dist/esm/icons/log-out.mjs:
+lucide/dist/esm/icons/memory-stick.mjs:
+lucide/dist/esm/icons/message-square-dashed.mjs:
+lucide/dist/esm/icons/message-square.mjs:
+lucide/dist/esm/icons/microchip.mjs:
+lucide/dist/esm/icons/panel-left.mjs:
+lucide/dist/esm/icons/panel-right.mjs:
+lucide/dist/esm/icons/pen-line.mjs:
+lucide/dist/esm/icons/pencil.mjs:
+lucide/dist/esm/icons/play.mjs:
+lucide/dist/esm/icons/plus.mjs:
+lucide/dist/esm/icons/power.mjs:
+lucide/dist/esm/icons/refresh-cw.mjs:
+lucide/dist/esm/icons/rotate-ccw.mjs:
+lucide/dist/esm/icons/search.mjs:
+lucide/dist/esm/icons/sliders-horizontal.mjs:
+lucide/dist/esm/icons/square-pen.mjs:
+lucide/dist/esm/icons/square.mjs:
+lucide/dist/esm/icons/trash.mjs:
+lucide/dist/esm/icons/triangle-exclamation-point.mjs:
+lucide/dist/esm/icons/upload.mjs:
+lucide/dist/esm/icons/x.mjs:
+lucide/dist/esm/icons/zap.mjs:
+lucide/dist/esm/lucide.mjs:
+  /**
+   * @license lucide v1.96.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   */
